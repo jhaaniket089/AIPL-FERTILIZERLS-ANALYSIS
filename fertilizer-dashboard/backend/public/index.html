@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Fertilizer Market Dashboard</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.4/chart.umd.min.js"></script>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">FM</div>
+      <div>
+        <div class="brand-name">Fertilizer Market Dashboard</div>
+        <div class="brand-sub">DATA YOU FEED · NO LIVE INTERNET FEED</div>
+      </div>
+    </div>
+    <nav>
+      <a href="index.html" class="active">Dashboard</a>
+      <a href="admin.html">Admin / Add Data</a>
+    </nav>
+  </header>
+
+  <div class="controls-bar">
+    <div class="control">
+      <label>Fertilizer</label>
+      <select id="fertilizerSelect"></select>
+    </div>
+    <div class="control">
+      <label>Grade</label>
+      <select id="gradeSelect"><option value="">All grades</option></select>
+    </div>
+    <div class="control">
+      <label>Country</label>
+      <select id="countrySelect"></select>
+    </div>
+    <div class="control">
+      <label>Currency</label>
+      <select id="currencySelect">
+        <option value="INR">₹ INR</option>
+        <option value="USD">$ USD</option>
+        <option value="EUR">€ EUR</option>
+      </select>
+    </div>
+    <div class="control">
+      <label>Data source</label>
+      <select id="sourceSelect">
+        <option value="ALL">Company + Market Reference</option>
+        <option value="COMPANY">Company data only</option>
+        <option value="MARKET_REFERENCE">Market reference only</option>
+      </select>
+    </div>
+  </div>
+
+  <main>
+    <section class="panel">
+      <div class="panel-head">
+        <h2 id="chartTitle">Price History</h2>
+        <span id="lastPoint" class="muted"></span>
+      </div>
+      <canvas id="priceChart" height="90"></canvas>
+    </section>
+
+    <section class="two-col">
+      <div class="panel">
+        <h2>Company Data <span class="tag tag-company">COMPANY</span></h2>
+        <p class="muted small">Entries you added yourself — purchase orders, sale contracts, internal records.</p>
+        <div class="table-wrap"><table id="companyTable"><thead>
+          <tr><th>Date</th><th>Price</th><th>Vol (t)</th><th>Source</th><th>Notes</th></tr>
+        </thead><tbody></tbody></table></div>
+      </div>
+      <div class="panel">
+        <h2>Market Reference Data <span class="tag tag-market">MARKET REF.</span></h2>
+        <p class="muted small">Entries typed in from bulletins/reports you found online (Argus, FAI, ICIS, etc.) — not a live feed.</p>
+        <div class="table-wrap"><table id="marketTable"><thead>
+          <tr><th>Date</th><th>Price</th><th>Vol (t)</th><th>Source</th><th>Notes</th></tr>
+        </thead><tbody></tbody></table></div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Import / Export Shipments <span class="muted small">for selected fertilizer</span></h2>
+      <div class="table-wrap"><table id="tradeTable"><thead>
+        <tr><th>Date</th><th>Dir.</th><th>Buyer</th><th>Seller</th><th>Origin Port</th><th>Dest. Port</th><th>Qty (t)</th><th>Price</th></tr>
+      </thead><tbody></tbody></table></div>
+    </section>
+  </main>
+
+<script src="app.js"></script>
+</body>
+</html>
